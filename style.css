@@ -1,0 +1,177 @@
+/* ================= RESET & BASE STYLES ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #333;
+    line-height: 1.6;
+    padding: 10px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10px;
+}
+
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ================= HALAMAN UTAMA (HOME) ================= */
+.main-header {
+    background: linear-gradient(135deg, #ff7e00, #ff5400);
+    color: white;
+    padding: 35px 20px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(255, 126, 0, 0.2);
+}
+
+.main-header h1 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.info-card {
+    background: white;
+    border-left: 5px solid #ff7e00;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.info-card h3 { color: #ff5400; margin-bottom: 12px; }
+.info-card li { margin-bottom: 8px; font-size: 0.95rem; color: #444; }
+
+.paket-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 650px) { .paket-grid { grid-template-columns: 1fr 1fr; } }
+
+.btn-paket {
+    background: white;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 18px 20px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+}
+.btn-paket:hover {
+    border-color: #ff7e00;
+    background-color: #fffaf5;
+    transform: translateY(-2px);
+}
+.paket-name { font-size: 1.1rem; font-weight: 600; color: #1e293b; }
+.paket-desc { font-size: 0.85rem; color: #64748b; }
+
+/* ================= HALAMAN KUIS & REVIEW ================= */
+.quiz-container { display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 850px) { .quiz-container { grid-template-columns: 3fr 1fr; } }
+
+.quiz-main { background: white; border-radius: 12px; padding: 25px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+.quiz-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f1f5f9; padding-bottom: 15px; margin-bottom: 15px; }
+.timer-wrapper { background: #fff0e6; color: #ff5400; padding: 8px 16px; border-radius: 30px; font-weight: 700; }
+
+.question-meta { display: flex; gap: 8px; margin-bottom: 18px; }
+.meta-badge { background: #f1f5f9; color: #475569; padding: 5px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; }
+.meta-badge.category { background: #2563eb; color: white; }
+
+.question-box { font-size: 1.1rem; font-weight: 500; margin-bottom: 22px; color: #0f172a; }
+.options-grid { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+
+.option-item {
+    display: flex;
+    align-items: center;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.option-item.selected { background: #e0f2fe; border-color: #38bdf8; }
+.option-prefix { width: 32px; height: 32px; background: white; border: 1.5px solid #cbd5e1; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; margin-right: 15px; flex-shrink: 0; }
+
+/* CSS STYLING SPESIAL UNTUK MODE REVIEW JAWABAN */
+.review-ans-correct { background: #f0fdf4 !important; border-color: #4ade80 !important; }
+.review-ans-correct .option-prefix { background: #22c55e !important; color: white !important; border-color: #22c55e !important; }
+
+.review-ans-wrong { background: #fef2f2 !important; border-color: #fca5a5 !important; }
+.review-ans-wrong .option-prefix { background: #ef4444 !important; color: white !important; border-color: #ef4444 !important; }
+
+/* KOTAK BOX TEKS EXP-PEMBAHASAN */
+#review-explanation-box {
+    background-color: #eff6ff;
+    border-left: 5px solid #3b82f6;
+    padding: 15px;
+    border-radius: 6px;
+    margin-top: 15px;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+#review-explanation-box strong { color: #1d4ed8; display: block; margin-bottom: 4px; }
+
+/* Kontrol Tombol Navigasi */
+.quiz-footer-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border-top: 2px solid #f1f5f9; padding-top: 20px; }
+@media (min-width: 550px) { .quiz-footer-nav { display: flex; justify-content: space-between; } }
+
+.btn-nav { padding: 12px 22px; border: none; border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer; text-align: center; }
+.btn-nav.primary { background: #2563eb; color: white; }
+.btn-nav.secondary { background: #64748b; color: white; }
+.btn-nav.warning { background: #f1f5f9; color: #64748b; border: 1.5px solid #cbd5e1; }
+.btn-nav.warning.active-ragu { background: #eab308; color: white; }
+.btn-nav.success { background: #22c55e; color: white; }
+.hidden { display: none !important; }
+
+/* Sidebar Navigasi Kisi Kotak Nomor */
+.quiz-sidebar { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); height: fit-content; }
+.number-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 20px; }
+.num-box { aspect-ratio: 1; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 600; cursor: pointer; }
+
+.num-box.active { background: #2563eb; color: white; }
+.num-box.filled { background: #22c55e; color: white; }
+.num-box.ragu { background: #eab308; color: white; }
+
+/* Warna khusus navigasi kotak angka saat sesi review */
+.num-box.review-correct { background: #22c55e; color: white; border-color: #22c55e; }
+.num-box.review-wrong { background: #ef4444; color: white; border-color: #ef4444; }
+.num-box.review-current { border: 3px solid #0f172a; font-weight: 800; transform: scale(1.05); }
+
+.legend-box { font-size: 0.8rem; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #64748b; }
+.legend-item { display: flex; align-items: center; gap: 8px; }
+.legend-color { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.legend-color.active { background: #2563eb; }
+.legend-color.filled { background: #22c55e; }
+.legend-color.ragu { background: #eab308; }
+
+/* ================= HALAMAN HASIL (RESULT SCREEN) ================= */
+.result-card { background: white; border-radius: 12px; padding: 35px 25px; text-align: center; max-width: 600px; margin: 20px auto 0 auto; shadow: 0 4px 15px rgba(0,0,0,0.04); }
+.score-display { margin: 25px auto; width: 140px; height: 140px; background: #f0fdf4; border: 4px solid #4ade80; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.score-label { font-size: 0.75rem; color: #166534; text-transform: uppercase; font-weight: 700; }
+.score-value { font-size: 2.5rem; font-weight: 800; color: #16a34a; }
+
+.quick-stats { display: flex; justify-content: space-around; margin-bottom: 25px; background: #f8fafc; padding: 15px; border-radius: 10px; }
+.stat-box { display: flex; flex-direction: column; font-size: 0.9rem; }
+.stat-box strong { font-size: 1.4rem; }
+.txt-success { color: #22c55e; }
+.txt-danger { color: #ef4444; }
+.txt-muted { color: #64748b; }
+.divider { border: 0; border-top: 1px solid #e2e8f0; margin: 25px 0; }
+
+.category-stats { text-align: left; margin-bottom: 30px; }
+.stat-bar-wrapper { margin-bottom: 18px; }
+.stat-bar-header { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
+.progress-bg { background: #e2e8f0; height: 10px; border-radius: 10px; overflow: hidden; }
+.progress-fill { background: #2563eb; height: 100%; transition: width 0.6s ease-out; }
+.stat-detail { font-size: 0.75rem; color: #64748b; display: block; margin-top: 3px; }
+
+.btn-action { width: 100%; padding: 14px; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; background: #ff7e00; color: white; }
+.btn-action:hover { background: #e06f00; }
