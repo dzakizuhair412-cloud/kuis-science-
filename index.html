@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulator OSN IPA Terpadu</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        
+        <div id="home-screen" class="screen active">
+            <header class="main-header">
+                <h1>SIMULATOR OSN IPA</h1>
+                <p>Tingkat Sekolah Menengah Pertama (SMP) / Sederajat</p>
+            </header>
+            
+            <div class="info-card">
+                <h3>Petunjuk Simulasi:</h3>
+                <ul>
+                    <li>Terdapat 5 paket simulasi mandiri yang bisa Anda pilih bebas.</li>
+                    <li>Setiap paket berisi <strong>20 soal pilihan ganda</strong> (10 Biologi, 8 Fisika, 1 Kimia, 1 Astronomi).</li>
+                    <li>Waktu pengerjaan adalah <strong>60 menit</strong> per paket kuis.</li>
+                    <li>Sistem dilengkapi fitur "Ragu-Ragu" dan analisis nilai per mata pelajaran di akhir ujian.</li>
+                </ul>
+            </div>
+
+            <h3 class="section-title">Pilih Paket Simulasi Anda:</h3>
+            <div class="paket-grid">
+                <button class="btn-paket" onclick="startSimulation(1)">
+                    <span class="paket-name">Paket Simulasi 1</span>
+                    <span class="paket-desc">20 Soal Campuran (Tingkat: Sedang - Susah)</span>
+                </button>
+                <button class="btn-paket" onclick="startSimulation(2)">
+                    <span class="paket-name">Paket Simulasi 2</span>
+                    <span class="paket-desc">20 Soal Campuran (Tingkat: Sedang - Susah)</span>
+                </button>
+                <button class="btn-paket" onclick="startSimulation(3)">
+                    <span class="paket-name">Paket Simulasi 3</span>
+                    <span class="paket-desc">20 Soal Campuran (Jangkauan Materi Luas)</span>
+                </button>
+                <button class="btn-paket" onclick="startSimulation(4)">
+                    <span class="paket-name">Paket Simulasi 4</span>
+                    <span class="paket-desc">20 Soal Campuran (Jangkauan Materi Luas)</span>
+                </button>
+                <button class="btn-paket" onclick="startSimulation(5)">
+                    <span class="paket-name">Paket Simulasi 5</span>
+                    <span class="paket-desc">20 Soal Campuran (Tantangan Tinggi)</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-container">
+                
+                <div class="quiz-main">
+                    <div class="quiz-header">
+                        <h2 id="current-paket-title">Simulasi OSN IPA</h2>
+                        <div id="quiz-timer-section" class="timer-wrapper">
+                            <span>Sisa Waktu:</span>
+                            <div id="timer">60:00</div>
+                        </div>
+                    </div>
+
+                    <div class="question-meta">
+                        <span id="question-counter" class="meta-badge">Soal 1 dari 20</span>
+                        <span id="question-category" class="meta-badge category">Biologi</span>
+                    </div>
+
+                    <div class="question-box">
+                        <p id="question-text">Memuat teks pertanyaan...</p>
+                    </div>
+
+                    <div id="options-container" class="options-grid">
+                        </div>
+
+                    <div class="quiz-footer-nav">
+                        <button id="btn-prev" class="btn-nav secondary" onclick="prevQuestion()">Sebelumnya</button>
+                        <button id="btn-flag" class="btn-nav warning" onclick="toggleRagu()">Ragu-Ragu</button>
+                        <button id="btn-next" class="btn-nav primary" onclick="nextQuestion()">Selanjutnya</button>
+                        <button id="btn-finish" class="btn-nav success hidden" onclick="confirmFinish()">Selesai Ujian</button>
+                    </div>
+                </div>
+
+                <div class="quiz-sidebar">
+                    <h3>Navigasi Soal</h3>
+                    <div id="number-nav-grid" class="number-grid">
+                        </div>
+                    <div class="legend-box">
+                        <div class="legend-item"><span class="legend-color active"></span> Posisi Sekarang</div>
+                        <div class="legend-item"><span class="legend-color filled"></span> Sudah Dijawab</div>
+                        <div class="legend-item"><span class="legend-color ragu"></span> Ragu-Ragu</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="result-screen" class="screen">
+            <div class="result-card">
+                <h2>Simulasi Selesai!</h2>
+                <p>Berikut adalah rangkuman analisis hasil ujian simulator Anda:</p>
+                
+                <div class="score-display">
+                    <span class="score-label">Skor Akhir</span>
+                    <span id="final-score" class="score-value">0</span>
+                </div>
+
+                <div class="quick-stats">
+                    <div class="stat-box">
+                        <strong id="total-correct" class="txt-success">0</strong>
+                        <span>Benar</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong id="total-wrong" class="txt-danger">0</strong>
+                        <span>Salah</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong id="total-empty" class="txt-muted">0</strong>
+                        <span>Kosong</span>
+                    </div>
+                </div>
+
+                <hr class="divider">
+                
+                <h3>Analisis Penguasaan Materi:</h3>
+                <div class="category-stats">
+                    <div class="stat-bar-wrapper">
+                        <div class="stat-bar-header">
+                            <span class="stat-cat-title">Biologi (10 Soal)</span>
+                            <span id="biologi-pct" class="stat-pct">0%</span>
+                        </div>
+                        <div class="progress-bg">
+                            <div id="biologi-bar" class="progress-fill" style="width: 0%;"></div>
+                        </div>
+                        <small id="biologi-detail" class="stat-detail">Benar 0 dari 0 soal</small>
+                    </div>
+
+                    <div class="stat-bar-wrapper">
+                        <div class="stat-bar-header">
+                            <span class="stat-cat-title">Fisika (8 Soal)</span>
+                            <span id="fisika-pct" class="stat-pct">0%</span>
+                        </div>
+                        <div class="progress-bg">
+                            <div id="fisika-bar" class="progress-fill" style="width: 0%;"></div>
+                        </div>
+                        <small id="fisika-detail" class="stat-detail">Benar 0 dari 0 soal</small>
+                    </div>
+
+                    <div class="stat-bar-wrapper">
+                        <div class="stat-bar-header">
+                            <span class="stat-cat-title">Kimia (1 Soal)</span>
+                            <span id="kimia-pct" class="stat-pct">0%</span>
+                        </div>
+                        <div class="progress-bg">
+                            <div id="kimia-bar" class="progress-fill" style="width: 0%;"></div>
+                        </div>
+                        <small id="kimia-detail" class="stat-detail">Benar 0 dari 0 soal</small>
+                    </div>
+
+                    <div class="stat-bar-wrapper">
+                        <div class="stat-bar-header">
+                            <span class="stat-cat-title">Astronomi (1 Soal)</span>
+                            <span id="astronomi-pct" class="stat-pct">0%</span>
+                        </div>
+                        <div class="progress-bg">
+                            <div id="astronomi-bar" class="progress-fill" style="width: 0%;"></div>
+                        </div>
+                        <small id="astronomi-detail" class="stat-detail">Benar 0 dari 0 soal</small>
+                    </div>
+                </div>
+
+                <button class="btn-action primary" style="margin-bottom: 12px; background: #2563eb;" onclick="openReviewMode()">Review & Pembahasan Soal</button>
+                <button class="btn-action" onclick="backToHome()">Kembali ke Menu Utama</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
